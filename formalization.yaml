@@ -1,0 +1,104 @@
+version: "v0.4"
+
+project:
+  name: "Permutation spectra of two mock automorphisms in characteristic two"
+  description: >-
+    We answer both parts of Question 8.5 of Barańczuk and Ślusarski.
+    Let q = 2^e with e ≥ 2. For every divisor ℓ > 1 of q − 1, the polynomial
+    X + (X^(ℓ−1)(X^q − X))^2 permutes the field of order q^m exactly when m = 1.
+    This includes equation (9) with the least prime divisor. An induction on m
+    isolates a single term in a power sum and avoids any large-field estimate.
+    The trinomial X + X^4 + X^(2q+2) has the same spectrum, fixes the base field
+    pointwise and has derivative one. Its degree 2(q+1) attains the lower bound
+    in Proposition 6.7. The proof constructs collisions by solving a Frobenius
+    difference equation after descent in the odd-degree case.
+  authors: [tonerio]
+  responsible_maintainers: [tonerio]
+  license: Apache-2.0
+
+classification:
+  arxiv: [math.NT, math.AG]
+  msc2020: [11T06, 12E20, 14R15]
+
+sources:
+  - title: "Permutation spectra of two mock automorphisms in characteristic two"
+    authors: [tonerio]
+    type: original-proof
+    location: "README.md, Solution.lean and Spectra/"
+    relationship: other
+    note: >-
+      Original solution of Question 8.5. The proof for the first family applies
+      to all nontrivial divisors of q − 1. Both arguments are given here.
+      Bounded searches of arXiv, OpenAlex, Palomar and GitHub on 15 December 2026
+      found no prior resolution; no global priority claim is made.
+    license: Apache-2.0
+    author_endorsement: participated
+  - title: "Prescribed extension spectra of mock automorphisms over finite fields"
+    authors: ["Stefan Barańczuk", "Tomasz Ślusarski"]
+    id: "https://arxiv.org/abs/2607.20829v1"
+    type: paper
+    location: "23 July 2026, Definition 1.1, (9), Theorem 6.5, Remark 6.6, Proposition 6.7 and Question 8.5"
+    relationship: background
+    note: >-
+      Source of the question, the first polynomial and the degree target.
+      The paper gives a finite upper bound on the spectrum of (9).
+      The compared results require neither this estimate nor the degree lower bound.
+    license: CC-BY-NC-ND-4.0
+    author_endorsement: not-contacted
+
+status:
+  scope: >-
+    Both exact spectra for even q > 2 and all positive m are proved unconditionally.
+    The general lower bound of Proposition 6.7 is cited for context and is outside
+    the formal statements. The six statement placeholders in Challenge.lean are
+    excluded from the proof counts.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Quot.sound, Classical.choice]
+  main_results:
+    - declaration: Question85.sharp_spectrum
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Question85.sharp_mock
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Question85.v_collision
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Question85.v_spectrum_of_dvd
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Question85.v_spectrum
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+    - declaration: Question85.v_residual
+      file: Solution.lean
+      comparator_config: comparator.json
+      sorry_count: 0
+      axioms: [propext, Quot.sound, Classical.choice]
+
+automation:
+  methods:
+    - method: agent
+      models: ["OpenAI GPT"]
+      tool_setup: >-
+        Lean 4.36.0 and Mathlib with lake, leanchecker, and Comparator, plus Rust and Python scripts for exploratory finite-field identity checks.
+  notes: >-
+    Developed under the author's direction using AI-assisted proof search, Lean 4
+    formalization, and documentation workflows, with every theorem and certificate
+    checked independently by the Lean 4 kernel, leanchecker, and Comparator.
+
+review:
+  status: self-assessed
+  notes: >-
+    Verified mechanically via lake build (-DwarningAsError=true), axiom audit, leanchecker, and multi-kernel Comparator alongside author inspection of the specification in Challenge.lean; not externally peer-reviewed.

@@ -1,0 +1,17 @@
+{
+  "challenge_module": "Challenge",
+  "solution_module": "Solution",
+  "theorem_names": [
+    "Question85.sharp_spectrum",
+    "Question85.sharp_mock",
+    "Question85.v_collision",
+    "Question85.v_spectrum_of_dvd",
+    "Question85.v_spectrum",
+    "Question85.v_residual"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Quot.sound",
+    "Classical.choice"
+  ]
+}
